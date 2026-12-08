@@ -89,7 +89,7 @@ export function SupportDesk() {
               { to: 0, suffix: "", label: "times asked twice" },
             ].map((s) => (
               <div key={s.label}>
-                <p className="text-[32px] font-medium leading-none tracking-[-0.03em] text-ink">
+                <p className="whitespace-nowrap text-[26px] font-medium sm:text-[32px] leading-none tracking-[-0.03em] text-ink">
                   <CountUp to={s.to} />
                   <span className="text-ink-dim">{s.suffix}</span>
                 </p>
@@ -107,8 +107,8 @@ export function SupportDesk() {
           className="mt-12"
         >
           <AppFrame crumb="Inbox" right={<Pill tone="care">All channels</Pill>}>
-            <div className="grid lg:grid-cols-[1fr_1.15fr]">
-              <div className="border-b border-rule lg:border-b-0 lg:border-r">
+            <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+              <div className="min-w-0 border-b border-rule lg:border-b-0 lg:border-r">
                 <p className="px-5 pb-2 pt-4 text-[12px] font-medium text-ink-soft">
                   Needs a person
                 </p>
@@ -157,7 +157,7 @@ export function SupportDesk() {
                 </ul>
               </div>
 
-              <div className="bg-canvas p-5 sm:p-6">
+              <div className="min-w-0 bg-canvas p-5 sm:p-6">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={t.subject}

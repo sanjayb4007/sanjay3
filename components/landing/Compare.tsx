@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 
 type Mark = "yes" | "part" | "no";
 
-const COLS = ["Maeosan", "AI CRMs", "Sales platforms", "Support AI", "Legacy suites"];
+const COLS = ["Maeosan", "AI CRMs", "Sales platforms", "Service tools", "Legacy suites"];
 
 const ROWS: Array<{ label: string; marks: Mark[] }> = [
   { label: "History that builds itself", marks: ["yes", "yes", "part", "no", "part"] },
@@ -53,11 +53,11 @@ export function Compare() {
           sub="CRMs never see support. Support tools never see the deal. Big suites own both, in separate products. Maeosan was built as one flow from day one."
         />
 
-        <div className="mt-12 overflow-x-auto overflow-y-hidden rounded-mock border border-rule bg-surface">
-          <table className="w-full min-w-[760px] text-left">
+        <div className="mt-12 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-mock border border-rule bg-surface">
+          <table className="w-full min-w-[620px] text-left lg:min-w-[760px]">
             <thead>
               <tr>
-                <th className="w-[34%] px-6 py-5 text-[13px] font-medium text-ink-soft">
+                <th className="sticky left-0 z-10 w-[150px] bg-surface px-4 py-5 text-[13px] font-medium text-ink-soft shadow-[1px_0_0_theme(colors.rule)] sm:px-6 lg:static lg:w-[34%] lg:shadow-none">
                   What it covers
                 </th>
                 {COLS.map((c, i) => (
@@ -79,11 +79,15 @@ export function Compare() {
                   key={r.label}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.9 }}
+                  // Rows are wider than a phone screen (they scroll sideways), so they can
+                  // never be mostly in view. Trigger as soon as any part shows.
+                  viewport={{ once: true, amount: "some" }}
                   transition={{ duration: 0.5, ease: EASE, delay: ri * 0.05 }}
                   className="border-t border-rule"
                 >
-                  <td className="px-6 py-4 text-[15px] text-ink">{r.label}</td>
+                  <td className="sticky left-0 z-10 bg-surface px-4 py-4 text-[14px] leading-[1.35] text-ink shadow-[1px_0_0_theme(colors.rule)] sm:px-6 sm:text-[15px] lg:static lg:shadow-none">
+                    {r.label}
+                  </td>
                   {r.marks.map((m, i) => (
                     <td
                       key={i}

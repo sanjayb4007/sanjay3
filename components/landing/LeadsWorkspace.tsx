@@ -142,7 +142,11 @@ export function LeadsWorkspace() {
             }
           >
             <div className="flex flex-wrap items-center gap-2 border-b border-rule px-4 py-3 sm:px-5">
-              <div role="tablist" aria-label="Lead views" className="flex gap-1">
+              <div
+                role="tablist"
+                aria-label="Lead views"
+                className="flex max-w-full gap-1 overflow-x-auto [scrollbar-width:none]"
+              >
                 {TABS.map((t, i) => (
                   <button
                     key={t.label}
@@ -150,7 +154,7 @@ export function LeadsWorkspace() {
                     aria-selected={tab === i}
                     onClick={() => setTab(i)}
                     className={cn(
-                      "inline-flex h-9 items-center gap-2 rounded-lg px-3 text-[14px] transition-colors duration-200",
+                      "inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-[14px] transition-colors duration-200",
                       tab === i
                         ? "bg-brand-tint font-medium text-brand-deep"
                         : "text-ink-soft hover:bg-canvas",
@@ -174,9 +178,9 @@ export function LeadsWorkspace() {
               </div>
             </div>
 
-            <div className="grid lg:grid-cols-[1.6fr_1fr]">
-              <div className="overflow-x-auto overflow-y-hidden">
-                <table className="w-full min-w-[620px] text-left">
+            <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+              <div className="min-w-0 overflow-x-auto overflow-y-hidden overscroll-x-contain">
+                <table className="w-full min-w-[620px] whitespace-nowrap text-left">
                   <thead>
                     <tr className="text-[12px] text-ink-soft">
                       <th className="px-5 py-3 font-medium">Lead</th>
@@ -192,7 +196,9 @@ export function LeadsWorkspace() {
                         key={l.name}
                         initial={{ opacity: 0, x: -24 }}
                         whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true, amount: 0.9 }}
+                        // Rows are wider than a phone screen (they scroll sideways), so they can
+                        // never be mostly in view. Trigger as soon as any part shows.
+                        viewport={{ once: true, amount: "some" }}
                         transition={{ duration: 0.55, ease: EASE, delay: 0.15 + i * 0.07 }}
                         onClick={() => setActive(i)}
                         aria-selected={active === i}

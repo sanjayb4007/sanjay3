@@ -53,7 +53,15 @@ export function Compare() {
           sub="CRMs never see support. Support tools never see the deal. Big suites own both, in separate products. Maeosan was built as one flow from day one."
         />
 
-        <div className="mt-12 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-mock border border-rule bg-surface">
+        {/* The scroll box, not each row, watches for the table coming into view.
+            Rows are wider than a phone (they scroll sideways), and phone browsers
+            don't reliably report table rows as visible, so rows follow this box. */}
+        <motion.div
+          initial="hidden"
+          whileInView="shown"
+          viewport={{ once: true, amount: 0.15 }}
+          className="mt-12 overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-mock border border-rule bg-surface"
+        >
           <table className="w-full min-w-[620px] text-left lg:min-w-[760px]">
             <thead>
               <tr>
@@ -77,12 +85,14 @@ export function Compare() {
               {ROWS.map((r, ri) => (
                 <motion.tr
                   key={r.label}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  // Rows are wider than a phone screen (they scroll sideways), so they can
-                  // never be mostly in view. Trigger as soon as any part shows.
-                  viewport={{ once: true, amount: "some" }}
-                  transition={{ duration: 0.5, ease: EASE, delay: ri * 0.05 }}
+                  variants={{
+                    hidden: { opacity: 0, y: 18 },
+                    shown: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.5, ease: EASE, delay: ri * 0.05 },
+                    },
+                  }}
                   className="border-t border-rule"
                 >
                   <td className="sticky left-0 z-10 bg-surface px-4 py-4 text-[14px] leading-[1.35] text-ink shadow-[1px_0_0_theme(colors.rule)] sm:px-6 sm:text-[15px] lg:static lg:shadow-none">
@@ -100,7 +110,7 @@ export function Compare() {
               ))}
             </tbody>
           </table>
-        </div>
+        </motion.div>
       </div>
       </div>
       </div>

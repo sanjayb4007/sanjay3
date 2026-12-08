@@ -179,7 +179,15 @@ export function LeadsWorkspace() {
             </div>
 
             <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-              <div className="min-w-0 overflow-x-auto overflow-y-hidden overscroll-x-contain">
+              {/* The scroll box, not each row, watches for the table coming into view.
+                  Rows are wider than a phone (they scroll sideways), and phone browsers
+                  don't reliably report table rows as visible, so rows follow this box. */}
+              <motion.div
+                initial="hidden"
+                whileInView="shown"
+                viewport={{ once: true, amount: 0.15 }}
+                className="min-w-0 overflow-x-auto overflow-y-hidden overscroll-x-contain"
+              >
                 <table className="w-full min-w-[620px] whitespace-nowrap text-left">
                   <thead>
                     <tr className="text-[12px] text-ink-soft">
@@ -194,12 +202,14 @@ export function LeadsWorkspace() {
                     {LEADS.map((l, i) => (
                       <motion.tr
                         key={l.name}
-                        initial={{ opacity: 0, x: -24 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        // Rows are wider than a phone screen (they scroll sideways), so they can
-                        // never be mostly in view. Trigger as soon as any part shows.
-                        viewport={{ once: true, amount: "some" }}
-                        transition={{ duration: 0.55, ease: EASE, delay: 0.15 + i * 0.07 }}
+                        variants={{
+                          hidden: { opacity: 0, x: -24 },
+                          shown: {
+                            opacity: 1,
+                            x: 0,
+                            transition: { duration: 0.55, ease: EASE, delay: 0.15 + i * 0.07 },
+                          },
+                        }}
                         onClick={() => setActive(i)}
                         aria-selected={active === i}
                         className={cn(
@@ -246,7 +256,7 @@ export function LeadsWorkspace() {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </motion.div>
 
               <div className="border-t border-rule bg-canvas p-5 lg:border-l lg:border-t-0">
                 <AnimatePresence mode="wait" initial={false}>

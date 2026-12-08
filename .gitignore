@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets: every env file except the blank template
+.env
+.env.*
+!.env.example
+
+# Local data and logs
+data/waitlist.json
+.avtmp
+*.log
+npm-debug.log*
+
+# Editor, tool and OS files
+.claude/
+.vercel
+.DS_Store
+Thumbs.db

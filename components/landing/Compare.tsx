@@ -1,0 +1,105 @@
+"use client";
+
+import { motion } from "motion/react";
+import { Icon, SectionHead } from "./kit";
+import { EASE } from "@/lib/motion";
+import { cn } from "@/lib/cn";
+
+type Mark = "yes" | "part" | "no";
+
+const COLS = ["Maeosan", "AI CRMs", "Sales platforms", "Support AI", "Legacy suites"];
+
+const ROWS: Array<{ label: string; marks: Mark[] }> = [
+  { label: "History that builds itself", marks: ["yes", "yes", "part", "no", "part"] },
+  { label: "Prospects and buying signals", marks: ["yes", "part", "yes", "no", "part"] },
+  { label: "Meeting notes and deal updates", marks: ["yes", "yes", "yes", "no", "part"] },
+  { label: "Outreach you approve", marks: ["yes", "part", "yes", "no", "part"] },
+  { label: "Support inbox and AI answers", marks: ["yes", "no", "no", "yes", "part"] },
+  { label: "Health, churn and renewal", marks: ["yes", "no", "no", "part", "part"] },
+  { label: "One record from signal to renewal", marks: ["yes", "no", "no", "no", "no"] },
+];
+
+function MarkCell({ m, ours }: { m: Mark; ours: boolean }) {
+  if (m === "yes")
+    return (
+      <span
+        className={cn(
+          "inline-flex h-7 w-7 items-center justify-center rounded-lg",
+          ours ? "bg-brand-strong text-surface" : "bg-brand-tint text-brand-deep",
+        )}
+      >
+        <Icon name="check" size={16} />
+        <span className="sr-only">Yes</span>
+      </span>
+    );
+  if (m === "part")
+    return <span className="text-[13px] text-ink-soft">Partly</span>;
+  return (
+    <span className="inline-flex h-7 w-7 items-center justify-center text-ink-faint">
+      <Icon name="minus" size={16} />
+      <span className="sr-only">No</span>
+    </span>
+  );
+}
+
+export function Compare() {
+  return (
+    <section className="pb-3 lg:pb-6">
+      <div className="px-3 lg:px-6">
+      <div className="rounded-stage-sm bg-brand-tint py-16 lg:rounded-stage lg:py-24">
+      <div className="shell">
+        <SectionHead
+          title="Most tools stop at the close. We keep going."
+          sub="CRMs never see support. Support tools never see the deal. Big suites own both, in separate products. Maeosan was built as one flow from day one."
+        />
+
+        <div className="mt-12 overflow-x-auto overflow-y-hidden rounded-mock border border-rule bg-surface">
+          <table className="w-full min-w-[760px] text-left">
+            <thead>
+              <tr>
+                <th className="w-[34%] px-6 py-5 text-[13px] font-medium text-ink-soft">
+                  What it covers
+                </th>
+                {COLS.map((c, i) => (
+                  <th
+                    key={c}
+                    className={cn(
+                      "px-3 py-5 text-center text-[14px] font-medium",
+                      i === 0 ? "bg-brand-tint text-brand-deep" : "text-ink-soft",
+                    )}
+                  >
+                    {c}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {ROWS.map((r, ri) => (
+                <motion.tr
+                  key={r.label}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.9 }}
+                  transition={{ duration: 0.5, ease: EASE, delay: ri * 0.05 }}
+                  className="border-t border-rule"
+                >
+                  <td className="px-6 py-4 text-[15px] text-ink">{r.label}</td>
+                  {r.marks.map((m, i) => (
+                    <td
+                      key={i}
+                      className={cn("px-3 py-4 text-center", i === 0 && "bg-brand-tint/60")}
+                    >
+                      <MarkCell m={m} ours={i === 0} />
+                    </td>
+                  ))}
+                </motion.tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </div>
+      </div>
+    </section>
+  );
+}
